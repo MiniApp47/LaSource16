@@ -1112,7 +1112,7 @@
         @keyframes source-toast-progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
         @keyframes source-toast-in { from { opacity: 0; transform: translateY(20px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
         @keyframes source-toast-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(10px); } }
-        .legal-confirmation { font-size: 13px; color: var(--muted); }
+        .legal-confirmation { font-size: 13px; color: var(--muted); display: none; }
         @media(prefers-reduced-motion:reduce) {
             #products .source-reveal, #toast, .cart-pop, .cart-toast-progress { animation: none !important; }
             #products .source-reveal::after { display: none; }
@@ -1210,7 +1210,7 @@
                         <option>Retrait</option>
                         <option>Livraison</option>
                     </select></label>
-                <label class="legal-confirmation"><input id="legal" type="checkbox" required> Je confirme pouvoir acheter ces produits légalement et respecter les conditions applicables.</label>
+                <label class="legal-confirmation"><input id="legal" type="checkbox" checked> Je confirme pouvoir acheter ces produits légalement et respecter les conditions applicables.</label>
                 <p class="muted">La commande sera d’abord soumise à un administrateur. Votre place sera attribuée après
                     acceptation. Aucun paiement en ligne.</p><button class="primary" id="submit">Envoyer ma
                     commande</button>
