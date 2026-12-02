@@ -66,6 +66,7 @@ const appData =  /* CATALOG_START */  [
          description: "",
          active: true,
          tarifs: [
+           { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
@@ -84,6 +85,7 @@ const appData =  /* CATALOG_START */  [
          description: "",
          active: true,
          tarifs: [
+           { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
