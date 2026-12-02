@@ -61,8 +61,8 @@ const appData =  /* CATALOG_START */  [
          name: "Melon 🍈",
          farm: "LaSource Selection 🧤",
          type: "Weed",
-         image: "ProductME.png",
-         video: "VideoME.mp4",
+         image: "ProductWE.png",
+         video: "VideoWE.mp4",
          description: "",
          active: true,
          tarifs: [
@@ -122,7 +122,7 @@ const appData =  /* CATALOG_START */  [
     ],
   },
 
-];/* CATALOG_END */
+]/* CATALOG_END */;
 // ============================================================
 // FIN DU CATALOGUE — NE PAS MODIFIER LA LOGIQUE CI-DESSOUS
 // ============================================================
