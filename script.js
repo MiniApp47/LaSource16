@@ -12,7 +12,7 @@ const appData =  /* CATALOG_START */  [
     image: "CategHash.png",
     products: [
          {
-         id: "120u PREMIUM",
+         id: "120uPREMIUM",
          name: "120u PREMIUM 🔎",
          farm: "LaSource Selection 🧤",
          type: "hash",
