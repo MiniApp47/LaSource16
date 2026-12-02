@@ -1,6 +1,6 @@
 "use strict";
 // Remplacer par l'URL HTTPS du VPS (sans / final). GitHub Pages = frontend uniquement.
-const API_BASE = "https://api.example.com";
+const API_BASE = "https://lasource16.duckdns.org";
 
 const appData =  [
     {
