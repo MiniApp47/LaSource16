@@ -2,7 +2,7 @@
 // Remplacer par l'URL HTTPS du VPS (sans / final). GitHub Pages = frontend uniquement.
 const API_BASE = "https://lasource16.duckdns.org";
 
-const appData =  [
+const appData =  /* CATALOG_START */  [
     {
     id: "hash",
     name: "Hash 🍫",
