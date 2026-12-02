@@ -2,7 +2,8 @@
 // Remplacer par l'URL HTTPS du VPS (sans / final). GitHub Pages = frontend uniquement.
 const API_BASE = "https://lasource16.duckdns.org";
 
-const appData =  /* CATALOG_START */  [
+const appData =  /* CATALOG_START */  [ 
+
     {
     id: "hash",
     name: "Hash 🍫",
@@ -120,6 +121,7 @@ const appData =  /* CATALOG_START */  [
        },
     ],
   },
+
 ];/* CATALOG_END */
 // ============================================================
 // FIN DU CATALOGUE — NE PAS MODIFIER LA LOGIQUE CI-DESSOUS
@@ -172,12 +174,47 @@ function initLogo() {
     if (img.complete && img.naturalWidth) show();
   });
 }
-let toastTimer;
-function toast(msg) {
-  $("toast").textContent = msg;
-  $("toast").hidden = false;
+let toastTimer, toastHideTimer;
+function showToast(content, kind = "info") {
+  const node = $("toast");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => ($("toast").hidden = true), 3500);
+  clearTimeout(toastHideTimer);
+  node.className = `toast toast-${kind}`;
+  node.replaceChildren(content);
+  node.hidden = false;
+  void node.offsetWidth;
+  node.classList.add("toast-in");
+  toastTimer = setTimeout(() => {
+    node.classList.remove("toast-in");
+    node.classList.add("toast-out");
+    toastHideTimer = setTimeout(() => { node.hidden = true; }, 250);
+  }, 3000);
+}
+function toast(msg) {
+  showToast(el("div", "toast-message", msg));
+}
+function cartToast(product, tariff, price) {
+  const content = el("div", "cart-toast-content");
+  const icon = el("div", "cart-toast-icon");
+  icon.append(el("span", "cart-toast-symbol", "🛒"), el("span", "cart-toast-check", "✓"));
+  icon.setAttribute("aria-hidden", "true");
+  const copy = el("div", "cart-toast-copy");
+  copy.append(el("div", "cart-toast-title", "Ajouté au panier !"),
+    el("div", "cart-toast-name", product.name),
+    el("div", "cart-toast-meta", `${tariff.weight} · ${euro(price)}`));
+  const count = [...state.cart.values()].reduce((sum, item) => sum + item.qty, 0);
+  const badge = el("div", "cart-toast-count", String(count));
+  badge.setAttribute("aria-label", `${count} article(s) dans le panier`);
+  content.append(icon, copy, badge, el("div", "cart-toast-progress"));
+  showToast(content, "cart");
+  const navCart = document.querySelector('.nav button[data-page="cart"]');
+  for (const target of [$("header-cart"), navCart]) {
+    if (!target) continue;
+    target.classList.remove("cart-pop");
+    void target.offsetWidth;
+    target.classList.add("cart-pop");
+  }
+  try { tg?.HapticFeedback?.notificationOccurred("success"); } catch {}
 }
 async function api(path, body) {
   if (API_BASE.includes("example.com"))
@@ -273,8 +310,9 @@ function openCategory(c) {
   if (!c.products.length)
     host.append(el("p", "muted empty-grid", "Aucun article disponible pour le moment."));
   for (const p of c.products) {
-    const card = el("button", "product-summary product-item-card");
+    const card = el("button", "product-summary product-item-card source-reveal");
     card.type = "button";
+    card.style.setProperty("--card-delay", `${Math.min(host.children.length, 7) * 70}ms`);
     const cover = el("div", "product-cover product-media");
     const fallback = el("span", "cover-placeholder", "LA SOURCE");
     const paths = [p.image, ...(p.images || [])].filter(Boolean);
@@ -373,7 +411,7 @@ function openProduct(p) {
       });
       state.key = null;
       updateCount();
-      toast("Article ajouté au panier.");
+      cartToast(p, t, price);
     };
     tile.append(tariffText, b);
     tariffs.append(tile);

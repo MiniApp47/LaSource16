@@ -1067,6 +1067,56 @@
         @media (max-height: 640px) { .street-top { padding-top: 12px; } .street-body { padding-bottom: 10px; } .street-foot { margin-top: 8px; } }
         @media (prefers-reduced-motion: reduce) { #loader { transition: none; } }
 
+    
+        /* LA SOURCE — finitions visuelles */
+        #products .source-reveal {
+            position: relative; isolation: isolate;
+            animation: source-card-in .54s cubic-bezier(.16,.88,.25,1.12) var(--card-delay,0ms) both;
+            transition: box-shadow .22s ease, border-color .22s ease;
+        }
+        #products .source-reveal::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+            background: linear-gradient(115deg, transparent 25%, #f9d99d20 43%, #fff1ca68 50%, #f9d99d15 57%, transparent 75%);
+            transform: translateX(-120%);
+            animation: source-card-shine .85s ease-out calc(var(--card-delay,0ms) + .25s) both;
+        }
+        #products .source-reveal:active { scale: .97; border-color: #ffe4a3; }
+        @media(hover:hover) { #products .source-reveal:hover { border-color: #ffe4a3; box-shadow: 0 0 22px #edc57655, 0 8px 18px #0008; } }
+        @keyframes source-card-in {
+            0% { opacity: 0; transform: translateY(24px) scale(.93); }
+            70% { opacity: 1; transform: translateY(-2px) scale(1.015); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes source-card-shine { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+        .nav { gap: 7px; padding: 9px 10px calc(9px + env(safe-area-inset-bottom)); }
+        .nav button { position: relative; min-width: 0; font-weight: 700; transition: background .2s, border-color .2s; }
+        .nav button .nav-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 25px; line-height: 1.15; margin-bottom: 5px; }
+        .nav button.active { box-shadow: inset 0 1px 0 #f4d39344, 0 0 14px #d5a35325; }
+        .nav button.active::before { content: ''; position: absolute; left: 35%; right: 35%; top: -1px; height: 2px; border-radius: 2px; background: #ffe4a3; box-shadow: 0 0 8px #f4d393; }
+        .cart-pop { animation: source-cart-pop .38s cubic-bezier(.2,.8,.2,1.2); }
+        @keyframes source-cart-pop { 0%,100% { transform: scale(1); } 45% { transform: scale(1.12); } }
+        #toast { bottom: calc(91px + env(safe-area-inset-bottom)); z-index: 40; overflow: hidden; pointer-events: none; }
+        #toast.toast-in { animation: source-toast-in .38s cubic-bezier(.16,.9,.28,1.15) both; }
+        #toast.toast-out { animation: source-toast-out .24s ease-in both; }
+        #toast.toast-cart { padding: 12px 13px 15px; border: 1px solid #d5a353; border-radius: 19px; background: linear-gradient(115deg,#263344,#111923 45%,#221b11); box-shadow: 0 10px 38px #000a, 0 0 20px #d5a35330; }
+        .cart-toast-content { display: flex; align-items: center; gap: 12px; }
+        .cart-toast-icon { position: relative; flex: 0 0 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(145deg,#ffe4a3,#ba853d); box-shadow: 0 0 15px #edc57635; }
+        .cart-toast-symbol { font-size: 23px; }
+        .cart-toast-check { position: absolute; right: -4px; bottom: -3px; border-radius: 50%; width: 21px; height: 21px; display: grid; place-items: center; background: #226e4b; border: 2px solid #e5c27c; color: white; font-size: 12px; font-weight: 900; }
+        .cart-toast-copy { min-width: 0; flex: 1; }
+        .cart-toast-title { color: #ffe4a3; font-weight: 800; font-size: 15px; margin-bottom: 3px; }
+        .cart-toast-name { color: var(--text); font-weight: 600; font-size: 13px; overflow-wrap: anywhere; }
+        .cart-toast-meta { color: #c9c4b8; font-size: 12px; margin-top: 3px; overflow-wrap: anywhere; }
+        .cart-toast-count { flex: 0 0 auto; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 10px; display: grid; place-items: center; color: #f9d99d; border: 1px solid #b68b49; background: #4a3724; font-weight: 800; font-size: 12px; }
+        .cart-toast-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: linear-gradient(90deg,#ac7738,#ffe4a3); transform-origin: left center; animation: source-toast-progress 3s linear both; }
+        @keyframes source-toast-progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+        @keyframes source-toast-in { from { opacity: 0; transform: translateY(20px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes source-toast-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(10px); } }
+        .legal-confirmation { font-size: 13px; color: var(--muted); }
+        @media(prefers-reduced-motion:reduce) {
+            #products .source-reveal, #toast, .cart-pop, .cart-toast-progress { animation: none !important; }
+            #products .source-reveal::after { display: none; }
+        }
     </style>
 </head>
 
@@ -1160,6 +1210,7 @@
                         <option>Retrait</option>
                         <option>Livraison</option>
                     </select></label>
+                <label class="legal-confirmation"><input id="legal" type="checkbox" required> Je confirme pouvoir acheter ces produits légalement et respecter les conditions applicables.</label>
                 <p class="muted">La commande sera d’abord soumise à un administrateur. Votre place sera attribuée après
                     acceptation. Aucun paiement en ligne.</p><button class="primary" id="submit">Envoyer ma
                     commande</button>
@@ -1185,12 +1236,12 @@
             </div>
         </section>
     </main>
-    <nav class="nav"><button data-page="home" class="active"><span>⌂</span>Accueil</button><button
-            data-page="tracking"><span>◎</span>Suivi</button><button
-            data-page="contact"><span>✈</span>Contact</button><button data-page="cart"><span>🛒</span>Panier</button>
+    <nav class="nav"><button data-page="home" class="active"><span class="nav-emoji" aria-hidden="true">🏠</span>Accueil</button><button
+            data-page="tracking"><span class="nav-emoji" aria-hidden="true">📦</span>Suivi</button><button
+            data-page="contact"><span class="nav-emoji" aria-hidden="true">💬</span>Contact</button><button data-page="cart"><span class="nav-emoji" aria-hidden="true">🛒</span>Panier</button>
     </nav>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
 </body>
 
 </html>
