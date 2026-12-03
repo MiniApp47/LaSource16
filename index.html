@@ -1117,6 +1117,27 @@
             #products .source-reveal, #toast, .cart-pop, .cart-toast-progress { animation: none !important; }
             #products .source-reveal::after { display: none; }
         }
+    
+        /* Carte fidélité — La Source */
+        .loyalty-card { position:relative; isolation:isolate; overflow:hidden; padding:19px 16px; margin:0 0 18px; border:1px solid #bc904b; border-radius:23px; background:radial-gradient(ellipse at 95% 0%,#80602b66,transparent 58%),linear-gradient(145deg,#222b39,#090d15 75%); box-shadow:0 8px 26px #0007,0 0 18px #edc57619; }
+        .loyalty-card::before {content:"";position:absolute;inset:7px;pointer-events:none;border:1px solid #eac57b20;border-radius:17px;z-index:-1;}
+        .loyalty-brand { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10px; font-weight:800; letter-spacing:.15em; color:#edc576; }
+        .loyalty-card h3 { font:800 clamp(21px,6vw,29px)/1.15 Georgia,serif; margin:12px 0 5px; }
+        .loyalty-value {font:900 clamp(30px,9vw,44px)/1.15 system-ui,sans-serif;color:#f7d68c;letter-spacing:-.05em;margin:4px 0;}
+        .loyalty-caption {font-size:12px;color:#d6c6ab;line-height:1.45;margin:4px 0 16px;}
+        .loyalty-stamps {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:12px 0 15px;}
+        .loyalty-stamp {display:grid;place-items:center;aspect-ratio:1;border:1px dashed #bda06a77;border-radius:50%;font-weight:800;color:#b9a17c;background:#0b1019;min-width:0;font-size:clamp(15px,5vw,25px);}
+        .loyalty-stamp.stamped {background:linear-gradient(145deg,#ffe4a0,#b68038);color:#241808;border:1px solid #ffe4a0;box-shadow:0 0 12px #edc57630;}
+        .loyalty-stamp.gift-stamp {border:1px solid #d5a353;background:#49351e;font-size:clamp(18px,6vw,28px);}
+        .reward-ready .gift-stamp {background:linear-gradient(145deg,#ffe8aa,#b68038);box-shadow:0 0 18px #edc57680;}
+        .loyalty-progress-track {height:7px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:8px 0 12px;}
+        #loyalty-progress {height:100%;width:0;background:linear-gradient(90deg,#ac7734,#ffdfa0);border-radius:99px;transition:width .35s ease;}
+        .loyalty-progress-label {font-size:12px;font-weight:700;color:#e9d8b7;}
+        #loyalty-status {margin:8px 0;line-height:1.5;font-size:13px;color:#fff4db;}
+        #loyalty-redeemed {font-size:11px;color:#b9b8b2;}
+        .loyalty-order-reward,.loyalty-cart-reward {color:#f7d68c;font-size:13px;font-weight:700;}
+        #cart-loyalty-note {margin:0;font-size:12px;color:#edc576;line-height:1.5;}
+
     </style>
 </head>
 
@@ -1201,6 +1222,9 @@
             <h2>Mon panier</h2>
             <div id="cart-items" class="panel"></div>
             <div class="panel stack" id="checkout">
+                <div class="row" id="cart-subtotal-row" hidden><span>Sous-total</span><span id="cart-subtotal"></span></div>
+                <div class="row loyalty-cart-reward" id="cart-discount-row" hidden><span>🎁 Remise fidélité</span><strong id="cart-discount"></strong></div>
+                <p id="cart-loyalty-note" hidden>Votre remise de 40 € est disponible dès 40 € de commande.</p>
                 <div class="row"><strong>Total</strong><strong id="cart-total" class="price">0,00 €</strong></div><label
                     for="snapchat">Votre Snapchat <span class="required">*</span><input id="snapchat" type="text"
                         placeholder="Ex. : monpseudo" autocomplete="off" autocapitalize="none" spellcheck="false"
@@ -1223,6 +1247,17 @@
             </div>
             <p class="muted">Votre position est personnelle. Elle s’actualise automatiquement lorsque cette page est
                 ouverte.</p>
+            <article id="loyalty-card" class="loyalty-card" aria-label="Carte de fidélité">
+                <div class="loyalty-brand"><span>LA SOURCE · FIDÉLITÉ</span><span>✦ MEMBER ✦</span></div>
+                <h3>Carte de fidélité</h3>
+                <div class="loyalty-value">40 € OFFERTS</div>
+                <p class="loyalty-caption">9 commandes terminées = 40 € de réduction sur la prochaine commande de 40 € minimum.</p>
+                <div id="loyalty-stamps" class="loyalty-stamps"></div>
+                <div class="row loyalty-progress-label"><span>Votre progression</span><strong id="loyalty-count">— / 9</strong></div>
+                <div class="loyalty-progress-track" aria-hidden="true"><div id="loyalty-progress"></div></div>
+                <p id="loyalty-status" aria-live="polite">Chargement de votre carte…</p>
+                <div id="loyalty-redeemed"></div>
+            </article>
             <div id="orders" aria-live="polite"></div>
         </section>
         <section class="page" id="contact" hidden>
@@ -1241,7 +1276,7 @@
             data-page="contact"><span class="nav-emoji" aria-hidden="true">💬</span>Contact</button><button data-page="cart"><span class="nav-emoji" aria-hidden="true">🛒</span>Panier</button>
     </nav>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script src="script.js?v=7"></script>
+    <script src="script.js?v=8"></script>
 </body>
 
 </html>

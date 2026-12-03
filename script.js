@@ -4,125 +4,6 @@ const API_BASE = "https://lasource16.duckdns.org";
 
 const appData =  /* CATALOG_START */  [ 
 
-    {
-    id: "hash",
-    name: "Hash 🍫",
-    type: "Hash",
-    quality: "Hash 🍫",
-    image: "CategHash.png",
-    products: [
-         {
-         id: "120uPREMIUM",
-         name: "120u PREMIUM 🔎",
-         farm: "LaSource Selection 🧤",
-         type: "hash",
-         image: "Product12.png",
-         video: "Video12.mp4",
-         description: "",
-         active: true,
-         tarifs: [
-           { weight: "5g", price: 40 },
-           { weight: "10g", price: 70 },
-           { weight: "15g", price: 100 },
-           { weight: "20g", price: 130 },
-           { weight: "25g", price: 150 },
-           { weight: "50g", price: 250 },
-           { weight: "100g", price: 450 },
-         ],
-       },
-        {
-         id: "MOUSSEUX",
-         name: "MOUSSEUX 🧽",
-         farm: "LaSource Selection 🧤",
-         type: "hash",
-         image: "ProductMO.png",
-         video: "VideoMO.mp4",
-         description: "",
-         active: true,
-         tarifs: [
-           { weight: "10g", price: 50 },
-           { weight: "20g", price: 90 },
-           { weight: "50g", price: 200 },
-           { weight: "100g", price: 350 },
-         ],
-       },
-
-    ],
-  },
-  {
-    id: "weed",
-    name: "Weed 🎄",
-    type: "Weed",
-    quality: "Weed 🎄",
-    image: "CategWeed.png",
-    products: [ 
-         {
-         id: "Melon",
-         name: "Melon 🍈",
-         farm: "LaSource Selection 🧤",
-         type: "Weed",
-         image: "ProductWE.png",
-         video: "VideoWE.mp4",
-         description: "",
-         active: true,
-         tarifs: [
-           { weight: "5g", price: 40 },
-           { weight: "10g", price: 70 },
-           { weight: "15g", price: 100 },
-           { weight: "20g", price: 130 },
-           { weight: "25g", price: 150 },
-           { weight: "50g", price: 250 },
-           { weight: "100g", price: 450 },
-         ],
-       },
-        {
-         id: "Lemon",
-         name: "Lemon 🍋",
-         farm: "LaSource Selection 🧤",
-         type: "Weed",
-         image: "ProductCR.png",
-         video: "VideoCR.mp4",
-         description: "",
-         active: true,
-         tarifs: [
-           { weight: "5g", price: 40 },
-           { weight: "10g", price: 70 },
-           { weight: "15g", price: 100 },
-           { weight: "20g", price: 130 },
-           { weight: "25g", price: 150 },
-           { weight: "50g", price: 250 },
-           { weight: "100g", price: 450 },
-         ],
-       },
-    ],
-  },
-   {
-    id: "ZIPETTE",
-    name: "ZIPETTE",
-    type: "ZIPETTE",
-    quality: "ZIPETTE",
-    image: "CategZip.png",
-    products: [
-       {
-         id: "Ecaille",
-         name: "Écaille ❆",
-         farm: "LaSource Selection 🧤",
-         type: "Zip",
-         image: "ProductEC.png",
-         // images: ["Product02.jpg"],
-         video: "VideoEC.mp4",
-         description: "",
-         active: true,
-         tarifs: [
-           { weight: "1g", price: 60 },
-           { weight: "2g", price: 110 },
-           { weight: "3g", price: 150 },
-           { weight: "5g", price: 250 },
-           { weight: "10g", price: 450 },
-         ],
-       },
-    ],
-  },
 
 ]/* CATALOG_END */;
 // ============================================================
@@ -157,6 +38,8 @@ const state = {
   busy: false,
   key: null,
   trackingVersion: 0,
+  loyaltyVersion: 0,
+  loyalty: null,
   currentCategory: null,
 };
 const labels = {
@@ -274,7 +157,7 @@ function navigate(page) {
       ),
     );
   window.scrollTo(0, 0);
-  if (page === "cart") renderCart();
+  if (page === "cart") { renderCart(); refreshLoyalty(); }
   if (page === "tracking") loadOrders();
 }
 function loadCatalog() {
@@ -430,6 +313,39 @@ function updateCount() {
     0,
   );
 }
+function loyaltyDiscount(total) {
+  const reward = state.loyalty;
+  return reward?.available && total >= reward.minimum ? reward.discount : 0;
+}
+function renderLoyalty(reward) {
+  const card = $("loyalty-card"), stamps = $("loyalty-stamps");
+  card.classList.toggle("reward-ready", Boolean(reward?.available));
+  stamps.replaceChildren();
+  for (let i = 1; i <= 10; i++) {
+    const filled = i < 10 && Boolean(reward && i <= reward.stamps);
+    const tile = el("div", `loyalty-stamp${filled ? " stamped" : ""}${i === 10 ? " gift-stamp" : ""}`, i === 10 ? "🎁" : filled ? "✓" : String(i));
+    tile.setAttribute("aria-label", i === 10 ? "Dixième commande : récompense" : `Commande ${i}${filled ? " validée" : " à obtenir"}`);
+    stamps.append(tile);
+  }
+  $("loyalty-count").textContent = reward ? `${reward.stamps} / 9` : "— / 9";
+  $("loyalty-progress").style.width = `${reward ? Math.min(100, reward.stamps / 9 * 100) : 0}%`;
+  $("loyalty-status").textContent = !reward ? "Connectez-vous depuis Telegram pour consulter votre carte." : reward.reserved ? "Votre remise est réservée sur une commande en cours." : reward.available ? "Récompense disponible ! 40 € déduits de votre prochaine commande de 40 € minimum." : `Encore ${9 - reward.stamps} commande(s) terminée(s) avant votre récompense.`;
+  $("loyalty-redeemed").textContent = reward ? `${reward.redeemed} récompense(s) utilisée(s)` : "";
+}
+async function refreshLoyalty() {
+  const version = ++state.loyaltyVersion;
+  if (!tg?.initData) return;
+  try {
+    const result = await api("/api/orders/mine", {});
+    if (version !== state.loyaltyVersion) return;
+    state.loyalty = result.loyalty || null;
+    renderLoyalty(state.loyalty);
+  } catch {
+    if (version !== state.loyaltyVersion) return;
+    state.loyalty = null;
+  }
+  if (state.page === "cart" && !state.busy) renderCart();
+}
 function renderCart() {
   const host = $("cart-items");
   host.replaceChildren();
@@ -453,7 +369,13 @@ function renderCart() {
     line.append(info, qty);
     host.append(line);
   }
-  $("cart-total").textContent = euro(total);
+  const discount = loyaltyDiscount(total);
+  $("cart-subtotal").textContent = euro(total);
+  $("cart-discount").textContent = `−${euro(discount)}`;
+  $("cart-discount-row").hidden = !discount;
+  $("cart-subtotal-row").hidden = !discount;
+  $("cart-loyalty-note").hidden = !state.loyalty?.available || Boolean(discount);
+  $("cart-total").textContent = euro(total - discount);
   $("checkout").hidden = !state.cart.size;
   $("submit").disabled = state.busy;
   updateCount();
@@ -504,6 +426,7 @@ async function submit() {
       method: $("method").value,
       snapchat: snap,
       legal_confirmed: true,
+      expected_discount: loyaltyDiscount([...state.cart.values()].reduce((sum,p)=>sum+p.price*p.qty,0)),
     });
     state.cart.clear();
     state.key = null;
@@ -512,9 +435,10 @@ async function submit() {
     state.busy = false;
     updateCount();
     navigate("tracking");
-    toast(`Commande #${data.id} reçue.`);
+    toast(`Commande #${data.id} reçue.${data.discount ? " Remise fidélité appliquée !" : ""}`);
   } catch (e) {
     $("checkout-message").textContent = e.message + " Réessayez si nécessaire.";
+    await refreshLoyalty();
   } finally {
     state.busy = false;
     $("method").disabled = $("legal").disabled = $("snapchat").disabled = false;
@@ -523,8 +447,10 @@ async function submit() {
 }
 async function loadOrders() {
   const v = ++state.trackingVersion;
+  const lv = ++state.loyaltyVersion;
   const host = $("orders");
   if (!tg?.initData) {
+    renderLoyalty(null);
     host.replaceChildren(
       el(
         "p",
@@ -537,6 +463,11 @@ async function loadOrders() {
   try {
     const result = await api("/api/orders/mine", {});
     if (v !== state.trackingVersion) return;
+    if (lv === state.loyaltyVersion) {
+      state.loyalty = result.loyalty || null;
+      renderLoyalty(state.loyalty);
+      if (!result.loyalty) $("loyalty-status").textContent = "Carte indisponible : mise à jour du serveur requise.";
+    }
     host.replaceChildren();
     if (!result.orders.length)
       host.append(el("p", "panel", "Aucune commande."));
@@ -573,9 +504,11 @@ async function loadOrders() {
           `${o.method} · ${euro(o.total)} · ${new Date(o.created * 1000).toLocaleDateString("fr-FR")}`,
         ),
       );
+      if (o.discount > 0) card.append(el("p", "loyalty-order-reward", `🎁 Remise fidélité : −${euro(o.discount)}`));
       host.append(card);
     }
   } catch (e) {
+    if (lv === state.loyaltyVersion) { state.loyalty = null; renderLoyalty(null); $("loyalty-status").textContent = "Carte temporairement indisponible. Actualisez pour réessayer."; }
     if (v === state.trackingVersion)
       host.replaceChildren(el("p", "notice", e.message));
   }
@@ -708,5 +641,6 @@ function launchIntro() {
 }
 $("street-refresh").onclick=renderStreetGame;
 $("street-skip").onclick=closeStreetGame;
+renderLoyalty(null);
 initLogo();
 launchIntro();
