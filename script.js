@@ -66,6 +66,7 @@ const appData =  /* CATALOG_START */  [
          description: "",
          active: true,
          tarifs: [
+           { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
@@ -84,6 +85,7 @@ const appData =  /* CATALOG_START */  [
          description: "",
          active: true,
          tarifs: [
+           { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
@@ -95,10 +97,36 @@ const appData =  /* CATALOG_START */  [
     ],
   },
    {
+    id: "Extra",
+    name: "Extra 🍯",
+    type: "Extra",
+    quality: "Extra 🍯",
+    image: "CategExtra.jpg",
+    products: [
+       {
+         id: "Piatella",
+         name: "Piatella 🍯",
+         farm: "LaSource Selection 🧤",
+         type: "Extra",
+         image: "ProductPI.png",
+         video: "VideoPI.mp4",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "1g", price: 60 },
+           { weight: "2g", price: 110 },
+           { weight: "3g", price: 150 },
+           { weight: "5g", price: 250 },
+           { weight: "10g", price: 450 },
+         ],
+       },
+    ],
+  },
+   {
     id: "ZIPETTE",
-    name: "ZIPETTE",
+    name: "ZIPETTE ❄️",
     type: "ZIPETTE",
-    quality: "ZIPETTE",
+    quality: "ZIPETTE ❄️",
     image: "CategZip.png",
     products: [
        {
@@ -525,6 +553,13 @@ async function submit() {
   }
   if (!$("legal").checked)
     return toast("Confirmez les conditions avant de continuer.");
+  const adresse = $("adresse").value.trim();
+
+if (adresse.length < 5 || adresse.length > 200) {
+    toast("Renseignez votre adresse de livraison.");
+    $("adresse").focus();
+    return;
+}
   state.busy = true;
   state.key ||= newKey();
   renderCart();

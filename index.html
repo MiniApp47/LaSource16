@@ -1230,7 +1230,15 @@
                         placeholder="Ex. : monpseudo" autocomplete="off" autocapitalize="none" spellcheck="false"
                         maxlength="16" required aria-describedby="snap-help"><small id="snap-help"
                         class="muted">Identifiant Snapchat (pas le nom affiché), transmis uniquement à l’équipe pour le
-                        traitement de votre commande.</small></label><label>Mode de remise<select id="method">
+                        traitement de votre commande.</small></label>
+                        <label for="adresse">
+    📍 Adresse de livraison <span class="required">*</span>
+    <input id="adresse" type="text"
+        placeholder="Numéro, rue, code postal, ville"
+        autocomplete="street-address"
+        maxlength="200" required>
+</label>
+                        <label>Mode de remise<select id="method">
                         <!-- <option>Retrait</option> -->
                         <option>Livraison</option>
                     </select></label>
