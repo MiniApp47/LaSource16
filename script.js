@@ -113,11 +113,8 @@ const appData =  /* CATALOG_START */  [
          description: "",
          active: true,
          tarifs: [
-           { weight: "1g", price: 60 },
-           { weight: "2g", price: 110 },
-           { weight: "3g", price: 150 },
-           { weight: "5g", price: 250 },
-           { weight: "10g", price: 450 },
+           { weight: "1g", price: 30 },
+           { weight: "2g", price: 50 },
          ],
        },
     ],
