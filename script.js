@@ -104,7 +104,7 @@ const appData =  /* CATALOG_START */  [
     image: "CategZip.png",
     products: [
        {
-         id: "Écaille",
+         id: "Ecaille",
          name: "Écaille ❆",
          farm: "LaSource Selection 🧤",
          type: "Zip",
