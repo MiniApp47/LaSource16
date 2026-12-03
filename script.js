@@ -4,6 +4,7 @@ const API_BASE = "https://lasource16.duckdns.org";
 
 const appData =  /* CATALOG_START */  [ 
 
+
     {
     id: "hash",
     name: "Hash 🍫",
@@ -26,6 +27,7 @@ const appData =  /* CATALOG_START */  [
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
            { weight: "25g", price: 150 },
+           { weight: "30g", price: 180 },
            { weight: "50g", price: 250 },
            { weight: "100g", price: 450 },
          ],
@@ -42,6 +44,7 @@ const appData =  /* CATALOG_START */  [
          tarifs: [
            { weight: "10g", price: 50 },
            { weight: "20g", price: 90 },
+           { weight: "30g", price: 180 },
            { weight: "50g", price: 200 },
            { weight: "100g", price: 350 },
          ],
@@ -62,7 +65,7 @@ const appData =  /* CATALOG_START */  [
          farm: "LaSource Selection 🧤",
          type: "Weed",
          image: "ProductME.png",
-         video: "VideoME.mp4",
+         video: "VideoWE.mp4",
          description: "",
          active: true,
          tarifs: [
@@ -71,6 +74,7 @@ const appData =  /* CATALOG_START */  [
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
            { weight: "25g", price: 150 },
+           { weight: "30g", price: 180 },
            { weight: "50g", price: 250 },
            { weight: "100g", price: 450 },
          ],
@@ -90,6 +94,7 @@ const appData =  /* CATALOG_START */  [
            { weight: "15g", price: 100 },
            { weight: "20g", price: 130 },
            { weight: "25g", price: 150 },
+           { weight: "30g", price: 180 },
            { weight: "50g", price: 250 },
            { weight: "100g", price: 450 },
          ],
@@ -146,6 +151,7 @@ const appData =  /* CATALOG_START */  [
        },
     ],
   },
+
 
 
 
