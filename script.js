@@ -101,7 +101,7 @@ const appData =  /* CATALOG_START */  [
     name: "Extra 🍯",
     type: "Extra",
     quality: "Extra 🍯",
-    image: "CategExtra.jpg",
+    image: "CategZip.png",
     products: [
        {
          id: "Piatella",
@@ -127,10 +127,10 @@ const appData =  /* CATALOG_START */  [
     name: "ZIPETTE ❄️",
     type: "ZIPETTE",
     quality: "ZIPETTE ❄️",
-    image: "CategZip.png",
+    image: "CategExtra.jpg",
     products: [
        {
-         id: "Écaille",
+         id: "Ecaille",
          name: "Écaille ❆",
          farm: "LaSource Selection 🧤",
          type: "Zip",
