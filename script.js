@@ -4,6 +4,125 @@ const API_BASE = "https://lasource16.duckdns.org";
 
 const appData =  /* CATALOG_START */  [ 
 
+    {
+    id: "hash",
+    name: "Hash 🍫",
+    type: "Hash",
+    quality: "Hash 🍫",
+    image: "CategHash.png",
+    products: [
+         {
+         id: "120u PREMIUM",
+         name: "120u PREMIUM 🔎",
+         farm: "LaSource Selection 🧤",
+         type: "hash",
+         image: "Product12.png",
+         video: "Video12.mp4",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "5g", price: 40 },
+           { weight: "10g", price: 70 },
+           { weight: "15g", price: 100 },
+           { weight: "20g", price: 130 },
+           { weight: "25g", price: 150 },
+           { weight: "50g", price: 250 },
+           { weight: "100g", price: 450 },
+         ],
+       },
+        {
+         id: "MOUSSEUX",
+         name: "MOUSSEUX 🧽",
+         farm: "LaSource Selection 🧤",
+         type: "hash",
+         image: "ProductMO.png",
+         video: "VideoMO.mp4",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "10g", price: 50 },
+           { weight: "20g", price: 90 },
+           { weight: "50g", price: 200 },
+           { weight: "100g", price: 350 },
+         ],
+       },
+
+    ],
+  },
+  {
+    id: "weed",
+    name: "Weed 🎄",
+    type: "Weed",
+    quality: "Weed 🎄",
+    image: "CategWeed.png",
+    products: [ 
+         {
+         id: "Melon",
+         name: "Melon 🍈",
+         farm: "LaSource Selection 🧤",
+         type: "Weed",
+         image: "ProductME.png",
+         video: "VideoME.mp4",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "10g", price: 70 },
+           { weight: "15g", price: 100 },
+           { weight: "20g", price: 130 },
+           { weight: "25g", price: 150 },
+           { weight: "50g", price: 250 },
+           { weight: "100g", price: 450 },
+         ],
+       },
+        {
+         id: "Lemon",
+         name: "Lemon 🍋",
+         farm: "LaSource Selection 🧤",
+         type: "Weed",
+         image: "ProductCR.png",
+         video: "VideoCR.mp4",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "10g", price: 70 },
+           { weight: "15g", price: 100 },
+           { weight: "20g", price: 130 },
+           { weight: "25g", price: 150 },
+           { weight: "50g", price: 250 },
+           { weight: "100g", price: 450 },
+         ],
+       },
+    ],
+  },
+   {
+    id: "ZIPETTE",
+    name: "ZIPETTE",
+    type: "ZIPETTE",
+    quality: "ZIPETTE",
+    image: "CategZip.png",
+    products: [
+       {
+         id: "Écaille",
+         name: "Écaille ❆",
+         farm: "LaSource Selection 🧤",
+         type: "Zip",
+         image: "ProductEC.png",
+         // images: ["Product02.jpg"],
+         video: "VideoEC.mp4",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "1g", price: 60 },
+           { weight: "2g", price: 110 },
+           { weight: "3g", price: 150 },
+           { weight: "5g", price: 250 },
+           { weight: "10g", price: 450 },
+         ],
+       },
+    ],
+  },
+
+
 
 ]/* CATALOG_END */;
 // ============================================================
@@ -430,7 +549,7 @@ async function submit() {
     });
     state.cart.clear();
     state.key = null;
-    $("legal").checked = false;
+    // $("legal").checked = false;
     $("checkout-message").textContent = "";
     state.busy = false;
     updateCount();
