@@ -579,6 +579,7 @@ if (adresse.length < 5 || adresse.length > 200) {
       ),
       method: $("method").value,
       snapchat: snap,
+      adresse: adresse,
       legal_confirmed: true,
       expected_discount: loyaltyDiscount([...state.cart.values()].reduce((sum,p)=>sum+p.price*p.qty,0)),
     });
