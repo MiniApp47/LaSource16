@@ -60,7 +60,7 @@ const appData =  /* CATALOG_START */  [
     image: "CategWeed.png",
     products: [ 
          {
-         id: "Cali US",
+         id: "CaliUS",
          name: "Cali US 🇺🇸", 
          farm: "LaSource Selection 🧤",
          type: "Weed",
