@@ -65,7 +65,7 @@ const appData =  /* CATALOG_START */  [
          farm: "LaSource Selection 🧤",
          type: "Weed",
          image: "ProductUS.jpg",
-         video: "",
+         video: "VideoUS.mp4",
          description: "",
          active: true,
          tarifs: [
