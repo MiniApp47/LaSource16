@@ -60,11 +60,26 @@ const appData =  /* CATALOG_START */  [
     image: "CategWeed.png",
     products: [ 
          {
+         id: "Cali US",
+         name: "Cali US 🇺🇸", 
+         farm: "LaSource Selection 🧤",
+         type: "Weed",
+         image: "ProductUS.jpg",
+         video: "",
+         description: "",
+         active: true,
+         tarifs: [
+           { weight: "5g", price: 70 },
+           { weight: "10g", price: 130 },
+           { weight: "20g", price: 240 },
+         ],
+       },
+         {
          id: "Melon",
          name: "Melon 🍈",
          farm: "LaSource Selection 🧤",
          type: "Weed",
-         image: "ProductME.png",
+         image: "ProductWE.png",
          video: "VideoWE.mp4",
          description: "",
          active: true,
