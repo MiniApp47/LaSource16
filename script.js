@@ -82,7 +82,8 @@ const appData =  /* CATALOG_START */  [
          image: "ProductWE.png",
          video: "VideoWE.mp4",
          description: "",
-         active: true,
+         active: false,
+         outOfStock: true,
          tarifs: [
            { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
@@ -102,7 +103,8 @@ const appData =  /* CATALOG_START */  [
          image: "ProductCR.png",
          video: "VideoCR.mp4",
          description: "",
-         active: true,
+         active: false,
+         outOfStock: true,
          tarifs: [
            { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
@@ -328,7 +330,7 @@ function navigate(page) {
 function loadCatalog() {
   state.catalog = appData.map((c) => ({
     ...c,
-    products: c.products.filter((p) => p.active !== false),
+    products: c.products.filter((p) => p.active !== false || p.outOfStock === true),
   }));
   $("catalog-message").textContent = "";
   renderCategories();
@@ -381,6 +383,10 @@ function openCategory(c) {
     const price = first && Math.round(first.price * 100);
     info.append(el("h3", "summary-name", p.name),
       el("span", "summary-price", Number.isSafeInteger(price) && price > 0 ? euro(price) : "Tarif indisponible"));
+    if (p.outOfStock === true) {
+      card.classList.add("product-out-of-stock");
+      info.append(el("span", "stock-unavailable", "Rupture de stock"));
+    }
     card.append(cover, info);
     card.onclick = () => openProduct(p);
     host.append(card);
@@ -433,10 +439,13 @@ function openProduct(p) {
   mediaBlock.append(gallery, controls);
   card.append(mediaBlock);
   card.append(el("h3", "detail-name name", p.name));
+  if (p.outOfStock === true) {
+    card.append(el("div", "stock-unavailable stock-detail", "Rupture de stock"));
+  }
   if (p.farm) card.append(el("p", "detail-farm farm", p.farm));
   if (p.description) card.append(el("p", "product-description", p.description));
   const tariffs = el("div", "tarifs-grid-container");
-  card.append(el("h4", "tarifs-title", "Tarifs disponibles"));
+  card.append(el("h4", "tarifs-title", p.outOfStock === true ? "Tarifs — indisponibles" : "Tarifs disponibles"));
   (p.tarifs || []).forEach((t, index) => {
     const price = Math.round(t.price * 100);
     if (!Number.isSafeInteger(price) || price < 1) return;
@@ -446,7 +455,14 @@ function openProduct(p) {
     const b = el("button", "add-to-cart-btn", "🛒");
     b.type = "button";
     b.setAttribute("aria-label", `Ajouter ${p.name} – ${t.weight} au panier`);
+    if (p.outOfStock === true || p.active === false) {
+      b.disabled = true;
+      b.textContent = "Indisponible";
+      b.setAttribute("aria-label", `${p.name} — Rupture de stock`);
+      b.title = "Rupture de stock";
+    }
     b.onclick = () => {
+      if (p.outOfStock === true || p.active === false) return;
       const id = p.id + ":" + index;
       const old = state.cart.get(id);
       if (old && old.qty >= 50) return toast("Quantité maximale atteinte.");

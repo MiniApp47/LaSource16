@@ -1138,6 +1138,40 @@
         .loyalty-order-reward,.loyalty-cart-reward {color:#f7d68c;font-size:13px;font-weight:700;}
         #cart-loyalty-note {margin:0;font-size:12px;color:#edc576;line-height:1.5;}
 
+
+        /* Rupture de stock : fiche visible, achat désactivé. */
+        .stock-unavailable {
+            display: block;
+            margin-top: 8px;
+            padding: 7px 8px;
+            border: 1px solid #b75a5a;
+            border-radius: 8px;
+            background: #441c23;
+            color: #ffd1d1;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            text-align: center;
+        }
+        .stock-detail {
+            width: 100%;
+            font-size: 14px;
+            margin: 12px 0;
+        }
+        .product-out-of-stock .summary-image {
+            filter: grayscale(.65) brightness(.78);
+        }
+        .add-to-cart-btn:disabled {
+            width: 90%;
+            background: #34343b;
+            border-color: #77727a;
+            color: #dedbe0;
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 1;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
     </style>
 </head>
 
@@ -1284,7 +1318,7 @@
             data-page="contact"><span class="nav-emoji" aria-hidden="true">💬</span>Contact</button><button data-page="cart"><span class="nav-emoji" aria-hidden="true">🛒</span>Panier</button>
     </nav>
     <div id="toast" class="toast" role="status" hidden></div>
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=9"></script>
 </body>
 
 </html>
