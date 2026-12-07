@@ -44,7 +44,7 @@ const appData =  /* CATALOG_START */  [
          tarifs: [
            { weight: "10g", price: 50 },
            { weight: "20g", price: 90 },
-           { weight: "30g", price: 180 },
+           { weight: "30g", price: 130 },
            { weight: "50g", price: 200 },
            { weight: "100g", price: 350 },
          ],
@@ -103,7 +103,7 @@ const appData =  /* CATALOG_START */  [
          image: "ProductCR.png",
          video: "VideoCR.mp4",
          description: "",
-         active: false,
+         active: true,
          tarifs: [
            { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
