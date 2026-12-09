@@ -103,7 +103,8 @@ const appData =  /* CATALOG_START */  [
          image: "ProductCR.png",
          video: "VideoCR.mp4",
          description: "",
-         active: true,
+         active: false,
+         outOfStock: true,
          tarifs: [
            { weight: "5g", price: 40 },
            { weight: "10g", price: 70 },
